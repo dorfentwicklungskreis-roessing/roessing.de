@@ -168,6 +168,7 @@ Events werden als Markdown-Dateien in `src/content/events/` gespeichert. Dateina
 
 ### Content (Markdown-Body):
 **⚠️ WICHTIG: Jede Event-Datei MUSS Content nach dem Frontmatter enthalten – ES SEI DENN, `url` ist gesetzt (siehe oben).**
+- `ogImage` (Optional): Eigenes Vorschaubild beim Teilen (Open Graph). **Nur setzen, wenn das Bild als Vorschau taugt** (z. B. ein Plakat oder Teaser-Bild im passenden Format). Ein gesetztes `image` allein ändert das OG-Bild nicht; ohne `ogImage` wird das OG-Bild generiert. Das Bild wird auf 1200 px Breite verkleinert. Beispiel: `ogImage: ./images/weihnachtsmarkt-2026.jpg`
 - Die `description` im Frontmatter ist nur eine Kurzbeschreibung für SEO/Vorschau und wird NICHT auf der Event-Seite angezeigt.
 - Der eigentliche Seiteninhalt kommt aus dem Markdown-Body (nach dem schließenden `---`).
 - Ohne Content ist die Event-Detailseite leer!
