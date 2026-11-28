@@ -59,10 +59,14 @@ const imageUrl = entry.data.image
   ? (await getImage({ src: event.data.image?.src || '' })).src
   : undefined
 
-// OG-Bild: Ein hinterlegtes Teaser-Bild hat Vorrang, sonst das generierte Bild
-// (enthält Event-Details)
-const ogImageUrl = imageUrl
-  ? new URL(imageUrl, Astro.site ?? Astro.url).href
+// OG-Bild: Nur ein ausdrücklich per `ogImage` hinterlegtes Bild ersetzt das
+// generierte Bild (enthält Event-Details). Ein Teaser-Bild (`image`) allein
+// ist dafür nicht automatisch geeignet.
+const ogImageUrl = entry.data.ogImage
+  ? new URL(
+      (await getImage({ src: entry.data.ogImage, width: 1200 })).src,
+      Astro.site ?? Astro.url,
+    ).href
   : `${Astro.site?.origin}/og/events/${entry.id}.png`
 
 // Prüfen, ob das Event in der Vergangenheit liegt
