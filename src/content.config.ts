@@ -76,6 +76,9 @@ export const createEventSchema = ({ image }: SchemaContext) =>
         alt: z.string(),
       })
       .optional(),
+    // Eigenes Open-Graph-Bild. Nur setzen, wenn das Bild als Vorschau beim
+    // Teilen taugt; sonst wird das Bild mit den Termindaten generiert.
+    ogImage: image().optional(),
     noindex: z.boolean().optional().default(false),
     shortlink: z
       .string()

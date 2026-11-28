@@ -62,8 +62,15 @@ const imageUrl = entry.data.image
   ? (await getImage({ src: event.data.image?.src || '' })).src
   : undefined
 
-// OG-Bild: Immer das generierte Bild verwenden (enthält Event-Details)
-const ogImageUrl = `${Astro.site?.origin}/og/events/${entry.id}.png`
+// OG-Bild: Nur ein ausdrücklich per `ogImage` hinterlegtes Bild ersetzt das
+// generierte Bild (enthält Event-Details). Ein Teaser-Bild (`image`) allein
+// ist dafür nicht automatisch geeignet.
+const ogImageUrl = entry.data.ogImage
+  ? new URL(
+      (await getImage({ src: entry.data.ogImage, width: 1200 })).src,
+      Astro.site ?? Astro.url,
+    ).href
+  : `${Astro.site?.origin}/og/events/${entry.id}.png`
 
 // Prüfen, ob das Event in der Vergangenheit liegt (Stand: Build; vorbei erst
 // am Ende des letzten Tages, in deutscher Ortszeit – der Build läuft in UTC)

@@ -7,6 +7,7 @@ name: 35. Weihnachtsmarkt
 image:
   src: ./images/weihnachtsmarkt-2026.jpg
   alt: "Teaser zum 35. Rössinger Weihnachtsmarkt am 28. November ab 15:00 Uhr im Dorfgemeinschaftshaus, mit Tannenbäumen und dem Logo der Dorfpflege Rössing"
+ogImage: ./images/weihnachtsmarkt-2026.jpg
 ---
 
 Die Dorfpflege Rössing lädt zum 35. Weihnachtsmarkt ein! Ein festlicher Nachmittag und Abend mit weihnachtlicher Stimmung, vielen Ständen der Rössinger Vereine, köstlichen Speisen und Getränken. Alle sind herzlich willkommen.
