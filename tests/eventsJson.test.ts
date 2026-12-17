@@ -69,9 +69,10 @@ test('Ganztägige Termine tragen ein Datum, Termine mit Uhrzeit einen Offset', a
 
   const ganztaegig = feed.events.filter((termin) => termin.allDay)
   const mitUhrzeit = feed.events.filter((termin) => !termin.allDay)
-  // Beides kommt im Bestand vor — sonst prüft der Test nichts.
-  expect(ganztaegig.length).toBeGreaterThan(0)
-  expect(mitUhrzeit.length).toBeGreaterThan(0)
+  // Welche Arten gerade kommen, hängt vom Bestand ab: Es kann Wochen ohne
+  // ganztägige Termine geben. Das Format beider Arten ist zusätzlich in
+  // `src/tools/events/feed.test.ts` unabhängig vom Bestand abgesichert.
+  expect(feed.events.length).toBeGreaterThan(0)
 
   for (const termin of ganztaegig) {
     expect(termin.start).toMatch(/^\d{4}-\d{2}-\d{2}$/)
