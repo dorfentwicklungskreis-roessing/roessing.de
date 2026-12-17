@@ -47,9 +47,7 @@ test('eventStatus ist EventScheduled für zukünftige Events', async ({
   page,
 }) => {
   // Event aus Dezember 2026 ist definitiv in der Zukunft
-  await page.goto(
-    'http://127.0.0.1:4321/events/2026-12-25-erster-weihnachtstag',
-  )
+  await page.goto('http://127.0.0.1:4321/events/2026-12-25-singgottesdienst')
 
   const jsonData = await getSchemaOrgData(page)
 

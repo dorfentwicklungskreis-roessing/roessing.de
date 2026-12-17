@@ -1,0 +1,7 @@
+'@type': Place
+name: Schloss Rössing
+address:
+  '@type': PostalAddress
+  streetAddress: Unter den Eichen 3
+  addressLocality: Nordstemmen
+  postalCode: '31171'
